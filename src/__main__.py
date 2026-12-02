@@ -115,7 +115,7 @@ def run_build(app_name: str, source: str, arch: str = "universal") -> list[str]:
         versions_to_try += [v for v in candidates if v != version]
 
     base_excludes = []
-    base_includes = []
+    base_includes = ["-e", "GmsCore support"]
     patches_path = Path("patches") / f"{app_name}-{source}.txt"
     if patches_path.exists():
         with patches_path.open('r') as patches_file:
@@ -187,8 +187,8 @@ def run_build(app_name: str, source: str, arch: str = "universal") -> list[str]:
         try:
             generated_apks = []
             variants = [
-                {"label": "unCLONE", "args": ["-d", "Change package name"]},
-                {"label": "CLONE", "args": ["-e", "Change package name", "-O", "packageName=morphe.google.photos"]}
+                {"label": "unCLONE", "args": ["-d", "Change package name","-e", "GmsCore support"]},
+                {"label": "CLONE", "args": ["-e", "Change package name", "-O", "packageName=morphe.google.photos","-e", "GmsCore support"]}
             ]
 
             for variant in variants:
